@@ -2,36 +2,147 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout - MyShop</title>
+  <meta name="description" content="Complete your purchase securely.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header Navigation -->
   <header>
     <nav>
-      <h1>MyShop</h1>
-      <ul>
+      <a href="index.html" class="logo">
+        <span>⚡ MyShop</span>
+      </a>
+      <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="product.html">Products</a></li>
         <li><a href="wishlist.html">Wishlist</a></li>
-        <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+        <li><a href="cart.html">Cart</a></li>
       </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">🌙</button>
+        <a href="wishlist.html" class="icon-btn" title="Wishlist">
+          ❤️
+          <span class="badge" id="wishlist-count">0</span>
+        </a>
+        <button class="icon-btn" id="cart-drawer-trigger" title="Cart Drawer">
+          🛒
+          <span class="badge" id="cart-count">0</span>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <section class="checkout">
-    <h2>Checkout</h2>
-    <form id="checkout-form">
-      <input type="text" id="name" placeholder="Full Name" required>
-      <input type="email" id="email" placeholder="Email" required>
-      <textarea id="address" placeholder="Address" required></textarea>
-      <input type="text" id="card" placeholder="Card Number" maxlength="16" required>
-      <button type="submit">Place Order</button>
-    </form>
-    <p id="confirmation"></p>
-  </section>
+  <main class="page-container">
+    <div class="page-header">
+      <h1>Checkout & Payment</h1>
+      <p style="color:var(--text-secondary);">Fill in your shipping details and complete your order.</p>
+    </div>
 
+    <div class="checkout-layout">
+      <!-- Shipping & Payment Form -->
+      <div class="checkout-form-card">
+        <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:20px;">Shipping Address</h3>
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="cust-name">Full Name</label>
+            <input type="text" id="cust-name" placeholder="John Doe" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="cust-email">Email Address</label>
+              <input type="email" id="cust-email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="cust-phone">Phone Number</label>
+              <input type="tel" id="cust-phone" placeholder="+91 9876543210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-address">Delivery Address</label>
+            <textarea id="cust-address" rows="3" placeholder="House No, Street, Landmark" required></textarea>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label for="cust-city">City</label>
+              <input type="text" id="cust-city" placeholder="Mumbai" required>
+            </div>
+            <div class="form-group">
+              <label for="cust-zip">Pincode</label>
+              <input type="text" id="cust-zip" placeholder="400001" required>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.3rem; font-weight:800; margin:30px 0 16px;">Payment Method</h3>
+          
+          <div class="payment-methods">
+            <div class="payment-tab active" data-method="card">💳 Card</div>
+            <div class="payment-tab" data-method="upi">📱 UPI / QR</div>
+            <div class="payment-tab" data-method="cod">💵 COD</div>
+          </div>
+
+          <!-- Card Content -->
+          <div class="payment-tab-content active" id="payment-card">
+            <div class="form-group">
+              <label for="card-num">Card Number</label>
+              <input type="text" id="card-num" placeholder="4532 1234 5678 9012" maxlength="16">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group">
+                <label for="card-exp">Expiry (MM/YY)</label>
+                <input type="text" id="card-exp" placeholder="12/28">
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">CVV</label>
+                <input type="password" id="card-cvv" placeholder="•••" maxlength="3">
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI Content -->
+          <div class="payment-tab-content" id="payment-upi">
+            <div class="form-group">
+              <label for="upi-id">Virtual Payment Address (VPA / UPI ID)</label>
+              <input type="text" id="upi-id" placeholder="username@upi">
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">You will receive a payment request on your UPI app (Google Pay, PhonePe, Paytm).</p>
+          </div>
+
+          <!-- COD Content -->
+          <div class="payment-tab-content" id="payment-cod">
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Pay cash upon delivery at your doorstep. Please keep exact change ready.</p>
+          </div>
+
+          <br>
+          <button type="submit" class="btn-full">Place Order 🚀</button>
+        </form>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="cart-summary-card">
+        <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:16px;">Summary</h3>
+        
+        <div id="checkout-summary-items">
+          <!-- Injected by JS -->
+        </div>
+
+        <div style="border-top:1px solid var(--border-color); margin-top:16px; padding-top:16px;">
+          <div class="summary-row total">
+            <span>Total Payable</span>
+            <span id="checkout-total-val">₹0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
   <footer>
-    <p>© 2026 MyShop. All rights reserved.</p>
+    <p>© 2026 MyShop Inc. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

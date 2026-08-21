@@ -2,31 +2,89 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Cart - MyShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - MyShop</title>
+  <meta name="description" content="Review your selected items and apply discounts before checking out.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header Navigation -->
   <header>
     <nav>
-      <h1>MyShop</h1>
-      <ul>
+      <a href="index.html" class="logo">
+        <span>⚡ MyShop</span>
+      </a>
+      <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="product.html">Products</a></li>
         <li><a href="wishlist.html">Wishlist</a></li>
-        <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
       </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">🌙</button>
+        <a href="wishlist.html" class="icon-btn" title="Wishlist">
+          ❤️
+          <span class="badge" id="wishlist-count">0</span>
+        </a>
+        <button class="icon-btn" id="cart-drawer-trigger" title="Cart Drawer">
+          🛒
+          <span class="badge" id="cart-count">0</span>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <section class="cart">
-    <h2>Your Cart</h2>
-    <div id="cart-items"></div>
-    <h3>Total: ₹<span id="cart-total">0</span></h3>
-    <button onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
-  </section>
+  <main class="page-container">
+    <div class="page-header">
+      <h1>Your Shopping Cart</h1>
+      <p style="color:var(--text-secondary);">Manage items in your cart or proceed to secure checkout.</p>
+    </div>
 
+    <div class="cart-layout">
+      <!-- Items Table -->
+      <div class="cart-table-wrapper" id="cart-items-container">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Summary Sidebar -->
+      <div class="cart-summary-card">
+        <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:16px;">Order Summary</h3>
+        
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span style="color:var(--success); font-weight:700;">FREE</span>
+        </div>
+
+        <div class="summary-row" style="color:var(--accent-color);">
+          <span>Promo Discount</span>
+          <span id="cart-discount">₹0</span>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div class="promo-input-group">
+          <input type="text" id="promo-code-input" placeholder="Try SAVE10 or WELCOME20">
+          <button onclick="applyPromo()">Apply</button>
+        </div>
+
+        <div class="summary-row total">
+          <span>Estimated Total</span>
+          <span id="cart-total-page">₹0</span>
+        </div>
+
+        <br>
+        <a href="checkout.html" class="btn-full">Proceed to Checkout ➔</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
   <footer>
-    <p>© 2026 MyShop. All rights reserved.</p>
+    <p>© 2026 MyShop Inc. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

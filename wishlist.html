@@ -2,30 +2,54 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Wishlist - MyShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Wishlist - MyShop</title>
+  <meta name="description" content="View items you have saved to your wishlist.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header Navigation -->
   <header>
     <nav>
-      <h1>MyShop</h1>
-      <ul>
+      <a href="index.html" class="logo">
+        <span>⚡ MyShop</span>
+      </a>
+      <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="product.html">Products</a></li>
-        <li><a href="wishlist.html">Wishlist</a></li>
-        <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+        <li><a href="wishlist.html" class="active">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
       </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">🌙</button>
+        <a href="wishlist.html" class="icon-btn" title="Wishlist">
+          ❤️
+          <span class="badge" id="wishlist-count">0</span>
+        </a>
+        <button class="icon-btn" id="cart-drawer-trigger" title="Cart Drawer">
+          🛒
+          <span class="badge" id="cart-count">0</span>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <section class="wishlist">
-    <h2>Your Wishlist</h2>
-    <div id="wishlist-items"></div>
-  </section>
+  <main class="page-container">
+    <div class="page-header">
+      <h1>Your Wishlist ❤️</h1>
+      <p style="color:var(--text-secondary);">Items you've saved for later.</p>
+    </div>
 
+    <div id="wishlist-items">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
   <footer>
-    <p>© 2026 MyShop. All rights reserved.</p>
+    <p>© 2026 MyShop Inc. All rights reserved.</p>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
